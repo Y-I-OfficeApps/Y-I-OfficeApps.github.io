@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft 365 業務改善ポートフォリオ</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  background: #f4f7fb;
+  color: #243247;
+  line-height: 1.8;
+}
+
+header {
+  background: linear-gradient(135deg, #123b70, #1676bd);
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+header p {
+  font-size: 17px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+section {
+  margin-bottom: 55px;
+}
+
+h2 {
+  color: #155a96;
+  border-left: 5px solid #1685cc;
+  padding-left: 15px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span {
+  background: #e0efff;
+  color: #12558c;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border-top: 4px solid #1685cc;
+}
+
+.card h3 {
+  color: #155a96;
+  margin-top: 0;
+}
+
+.tag {
+  font-size: 13px;
+  color: #52708d;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  background: #123b70;
+  color: white;
+  padding: 25px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Microsoft 365 業務改善ポートフォリオ</h1>
+  <p>業務改善 × 自動化 × データ活用</p>
+  <p>Y-I-OfficeApps</p>
+</header>
+
+<main>
+
+<section>
+  <h2>About</h2>
+  <p>
+    日常業務の課題を発見し、
+    Microsoft 365のツールを活用して、
+    業務改善や自動化に取り組んでいます。
+  </p>
+  <p>
+    新しいITツールを自ら学び、
+    実際に動く仕組みやアプリケーションとして
+    形にすることを大切にしています。
+  </p>
+</section>
+
+<section>
+  <h2>Skills & Tools</h2>
+
+  <div class="skills">
+    <span>Excel Online</span>
+    <span>Power Automate</span>
+    <span>Power Apps</span>
+    <span>Power BI</span>
+    <span>SharePoint Lists</span>
+    <span>Microsoft Forms</span>
+    <span>Microsoft Copilot</span>
+  </div>
+</section>
+
+<section>
+  <h2>Projects / 制作実績</h2>
+
+  <div class="projects">
+
+    <div class="card">
+      <h3>01 電気・ガス料金自動管理システム</h3>
+      <p>
+        毎月届く料金通知メールから必要な情報を取得し、
+        Excel Onlineへの記録とLINE通知を行う仕組み。
+      </p>
+      <p class="tag">Excel Online / 自動化 / LINE</p>
+    </div>
+
+    <div class="card">
+      <h3>02 洋服管理アプリ</h3>
+      <p>
+        Power AppsとSharePoint Listsを使用した
+        洋服の購入履歴管理アプリ。
+        商品情報や画像を確認できます。
+      </p>
+      <p class="tag">Power Apps / SharePoint Lists</p>
+    </div>
+
+    <div class="card">
+      <h3>03 Power BI ダッシュボード</h3>
+      <p>
+        洋服の購入データを可視化し、
+        購入金額や購入点数、
+        カテゴリ別の傾向を分析する画面。
+      </p>
+      <p class="tag">Power BI / Excel</p>
+    </div>
+
+    <div class="card">
+      <h3>04 Excel Online データ分析</h3>
+      <p>
+        購入履歴を集計し、
+        ピボットテーブルやグラフを使って
+        データを分析する仕組み。
+      </p>
+      <p class="tag">Excel Online / Pivot Table</p>
+    </div>
+
+    <div class="card">
+      <h3>05 Forms・Lists・Excel連携</h3>
+      <p>
+        Microsoft Formsから入力された情報を、
+        Power Automateを利用して
+        SharePoint Listsと
