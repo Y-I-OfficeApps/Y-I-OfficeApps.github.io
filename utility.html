@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電気・ガス料金自動管理システム | Y-I-OfficeApps</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Yu Gothic',Meiryo,sans-serif;background:#f4f7fb;color:#243247;line-height:1.8}
+header{background:linear-gradient(135deg,#123b70,#1676bd);color:#fff;text-align:center;padding:45px 18px}
+header h1{font-size:clamp(23px,3.5vw,34px);margin:0}
+header p{margin:8px 0 0}
+main{max-width:1120px;margin:auto;padding:30px 18px 55px}
+.back{display:inline-block;margin-bottom:20px;color:#155a96;font-weight:bold}
+.panel{background:white;border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 4px 15px #0001}
+h2{color:#155a96;border-left:5px solid #1685cc;padding-left:12px;margin-top:0}
+h3{color:#155a96}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags span{background:#e0efff;color:#12558c;padding:5px 12px;border-radius:18px;font-size:14px;font-weight:bold}
+.flow{background:#eef5ff;border-radius:8px;padding:15px;font-weight:bold;overflow-wrap:anywhere;margin:15px 0}
+.shot{margin:26px 0}
+.shot img{width:100%;height:auto;display:block;border:1px solid #dce5f0;border-radius:8px}
+.caption{font-size:15px;color:#425a70;margin:9px 0}
+footer{background:#123b70;color:white;text-align:center;padding:22px}
+a:focus-visible{outline:3px solid orange;outline-offset:3px}
+@media(max-width:600px){.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>01 電気・ガス料金自動管理システム</h1>
+<p>料金通知メールの自動取得・Excel管理・LINE通知</p>
+</header>
+<main>
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+
+<section class="panel">
+<h2>作品概要</h2>
+<p>毎月届く電気・ガスの料金通知メールから必要な情報を取得し、Excel Onlineへの自動記録とLINE通知を行う仕組みです。</p>
+<p>Power Automate DesktopとGoogle Apps Scriptをそれぞれ独立して活用し、請求情報の管理と通知を自動化しています。</p>
+<div class="tags">
+<span>Power Automate Desktop</span><span>Google Apps Script</span><span>Excel Online</span><span>Gmail</span><span>LINE Messaging API</span>
+</div>
+</section>
+
+<section class="panel">
+<h2>システム構成</h2>
+<h3>① Excel自動転記</h3>
+<div class="flow">
+Windows タスクスケジューラー<br>↓<br>
+Power Automate Desktop<br>↓<br>
+Gmailから料金通知メールを取得<br>↓<br>
+メール本文の解析・情報抽出<br>↓<br>
+電気・ガスの判定・重複チェック<br>↓<br>
+Excel Onlineへ自動記録
+</div>
+<h3>② LINE自動通知</h3>
+<div class="flow">
+Google Apps Script<br>↓<br>
+時間主導型トリガー（6時間おき）<br>↓<br>
+Gmailの料金通知メールを確認<br>↓<br>
+請求情報の抽出<br>↓<br>
+LINE Messaging API<br>↓<br>
+LINEへ通知
+</div>
+<p>Excelへの転記処理とLINE通知処理を別々に構築し、それぞれの仕組みで自動化しています。</p>
+</section>
+
+<section class="panel">
+<h2>① Power Automate Desktopによる自動転記</h2>
+<p>Power Automate Desktopを利用して料金通知メールを取得し、メール本文から必要な情報を抽出します。</p>
+<p>電気・ガスの判定や既存データとの重複チェックを行い、Excel Onlineの管理台帳へ記録します。</p>
+<div class="shot">
+<h3>Power Automate Desktopのフロー</h3>
+<img src="images/utility-pad.png" alt="Power Automate Desktopによるメール取得とExcel転記のフロー" loading="lazy">
+<p class="caption">メール取得、本文解析、条件分岐などを組み合わせた自動処理フロー。</p>
+</div>
+<div class="shot">
+<h3>料金通知メールの取得例</h3>
+<img src="images/utility-mail.png" alt="電気料金の通知メール" loading="lazy">
+<p class="caption">メール本文から請求金額や使用量、振替予定日などの情報を取得します。</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>② Google Apps ScriptによるLINE自動通知</h2>
+<p>Google Apps Scriptを利用し、Gmailに届く電気・ガスの料金通知メールを確認して、LINEへ請求情報を送信する仕組みです。</p>
+<p>時間主導型トリガーを設定し、6時間おきに処理を実行します。エラー通知については、1週間おきに受け取る設定にしています。</p>
+<div class="shot">
+<h3>Google Apps Scriptの実装</h3>
+<img src="images/utility-gas.png" alt="Google Apps ScriptによるLINE通知処理のコード" loading="lazy">
+<p class="caption">LINE Messaging APIを利用した通知処理を実装しています。</p>
+</div>
+<div class="shot">
+<h3>トリガーの設定</h3>
+<img src="images/utility-trigger.png" alt="Google Apps Scriptの時間主導型トリガー設定" loading="lazy">
+<p class="caption">時間主導型トリガーにより、定期的にメール確認処理を実行します。</p>
+</div>
+<div class="shot">
+<h3>LINE通知画面</h3>
+<img src="images/utility-line.png" alt="電気料金とガス料金のLINE通知画面" loading="lazy">
+<p class="caption">電気とガスで通知デザインを分け、請求金額と振替予定日を確認できるようにしています。</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>Excel Onlineによるデータ管理</h2>
+<div class="shot">
+<h3>電気・ガス料金管理台帳</h3>
+<img src="images/utility-management.png" alt="電気・ガスの請求月、請求金額、振替予定日を管理するExcel台帳" loading="lazy">
+<p class="caption">電気・ガスの請求情報を一覧で管理。種別、請求月、請求金額、振替予定日などを記録しています。</p>
+</div>
+</section>
+
+<section class="panel">
+<h2>制作のポイント</h2>
+<p>Power Automate Desktopによるメール取得・情報抽出・Excel転記と、Google Apps ScriptによるLINE通知を独立した仕組みとして構築しました。</p>
+<p>また、電気とガスを区別する条件分岐や、種別と請求月を組み合わせた重複判定キーを取り入れ、データの二重登録を防ぐ工夫をしています。</p>
+<p>WindowsのタスクスケジューラーやGoogle Apps Scriptの時間主導型トリガーを利用することで、定期的に処理が実行される仕組みを実現しました。</p>
+</section>
+
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+</main>
+<footer>Y-I-OfficeApps | Microsoft 365 Portfolio</footer>
+</body>
+</html>
