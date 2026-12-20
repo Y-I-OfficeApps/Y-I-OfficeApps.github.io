@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel Online 洋服購入台帳・ピボット分析 | Y-I-OfficeApps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Yu Gothic',Meiryo,sans-serif;background:#f4f7fb;color:#243247;line-height:1.8}header{background:linear-gradient(135deg,#123b70,#1676bd);color:#fff;text-align:center;padding:45px 18px}header h1{font-size:clamp(23px,3.5vw,34px);margin:0}header p{margin:8px 0 0}main{max-width:1120px;margin:auto;padding:30px 18px 55px}.back{display:inline-block;margin-bottom:20px;color:#155a96;font-weight:bold}.panel{background:white;border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 4px 15px #0001}h2{color:#155a96;border-left:5px solid #1685cc;padding-left:12px;margin-top:0}h3{color:#155a96}.tags{display:flex;flex-wrap:wrap;gap:9px}.tags span{background:#e0efff;color:#12558c;padding:5px 12px;border-radius:18px;font-size:14px;font-weight:bold}.shot{margin:26px 0}.shot img{width:100%;height:auto;display:block;border:1px solid #dce5f0;border-radius:8px}.caption{font-size:15px;color:#425a70;margin:9px 0}.flow{background:#eef5ff;border-radius:8px;padding:15px;font-weight:bold;overflow-wrap:anywhere}footer{background:#123b70;color:white;text-align:center;padding:22px}a:focus-visible{outline:3px solid orange;outline-offset:3px}@media(max-width:600px){.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>Excel Online 洋服購入台帳・ピボット分析</h1><p>購入データの蓄積と集計・分析</p></header>
+<main>
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+<section class="panel"><h2>作品概要</h2><p>Microsoft Formsで入力した洋服購入情報をPower AutomateでSharePoint上のExcel Online購入台帳に記録し、購入時期やカテゴリごとの支出を確認できるようにした仕組みです。年度・月・年月の集計用項目を用意し、ピボットテーブルとグラフで分析しています。</p><div class="tags"><span>Excel Online</span><span>Microsoft Forms</span><span>Power Automate</span><span>ピボットテーブル</span><span>スライサー</span></div></section>
+<section class="panel"><h2>データの流れ</h2><p class="flow">Microsoft Forms → Power Automate → SharePoint上のExcel購入台帳 → ピボット集計</p><p>同じ入力情報はSharePoint Listsにも反映され、Power AppsとPower BIで活用しています。</p></section>
+<section class="panel"><h2>実際の画面</h2><div class="shot"><h3>① 洋服購入台帳（フィルター適用例）</h3><img src="images/excel-ledger.png" alt="購入日、カテゴリ、商品、金額、季節、備考、年度、月、年月、状況を管理するExcel台帳" loading="lazy"><p class="caption">購入情報を一覧で管理。カテゴリや購入日などの項目で絞り込みができます。</p></div><div class="shot"><h3>② ピボットテーブル・グラフによる集計</h3><img src="images/excel-pivot.png" alt="年度と月のスライサー、カテゴリ別の購入金額を示すピボットテーブルと棒グラフ" loading="lazy"><p class="caption">表示例：Tシャツ14,006円、パンツ20,900円、合計34,906円。年度・月のスライサーで対象期間を切り替えられます。</p></div></section>
+<section class="panel"><h2>実装した機能</h2><ul><li>Formsからの購入情報の自動記録</li><li>購入日・カテゴリ・商品名・金額などの一覧管理</li><li>年度・月・年月の集計用項目</li><li>ピボットテーブルによるカテゴリ別集計</li><li>ピボットグラフによる可視化</li><li>スライサーによる年度・月の絞り込み</li></ul><h2>工夫した点</h2><p>入力した情報を後から集計しやすいよう項目を整理し、Excelだけでも期間やカテゴリごとの購入傾向を確認できるようにしました。</p></section>
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+</main><footer>Y-I-OfficeApps | Microsoft 365 Portfolio</footer>
+</body>
+</html>
