@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forms・Lists・Excel連携 | 制作実績</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f3f6fa;
+  color: #183153;
+  line-height: 1.8;
+  margin: 0;
+}
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #00000012;
+}
+h1, h2 {
+  color: #07549b;
+}
+h2 {
+  border-left: 4px solid #1683ce;
+  padding-left: 12px;
+}
+.flow {
+  background: #eaf4ff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+a {
+  color: #1676bd;
+}
+.back {
+  display: inline-block;
+  background: #1676bd;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="back">← トップページに戻る</a>
+
+<div class="card">
+<h1>05 Forms・Lists・Excel連携</h1>
+<p>
+Microsoft Formsから入力された洋服の購入情報を、
+Power Automateを利用してExcel Onlineと
+SharePoint Listsへ自動転記する仕組みです。
+</p>
+</div>
+
+<div class="card">
+<h2>システム構成</h2>
+<div class="flow">
+Microsoft Forms<br>
+↓<br>
+Power Automate<br>
+↓<br>
+① Excel Online（購入台帳）<br>
+② SharePoint Lists（アプリ・BI用データ）
+</div>
+</div>
+
+<div class="card">
+<h2>主な機能</h2>
+<ul>
+<li>Formsから購入日・商品名・金額などを登録</li>
+<li>Power Automateによるデータの自動転記</li>
+<li>Excel Onlineへの購入履歴の蓄積</li>
+<li>SharePoint Listsへの同時登録</li>
+<li>商品画像の添付にも対応</li>
+<li>画像がない場合も処理を継続</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>他の制作物との連携</h2>
+<p>
+Excel Onlineのデータはピボットテーブルや
+グラフによる分析に利用しています。
+</p>
+<p>
+SharePoint ListsのデータはPower Appsの
+洋服管理アプリやPower BIダッシュボードで
+活用しています。
+</p>
+</div>
+
+<div class="card">
+<h2>制作のポイント</h2>
+<p>
+一度のフォーム入力で複数のデータ保存先へ
+情報を反映できるようにし、
+手入力による二重登録を減らしました。
+</p>
+<p>
+また、画像の複数添付や、
+画像が添付されていない場合にも対応できるよう
+処理を工夫しています。
+</p>
+</div>
+
+</div>
+</body>
+</html>
