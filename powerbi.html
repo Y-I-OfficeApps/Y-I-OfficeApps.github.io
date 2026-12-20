@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI 洋服購入分析ダッシュボード | Y-I-OfficeApps</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Yu Gothic',Meiryo,sans-serif;background:#f4f7fb;color:#243247;line-height:1.8}header{background:linear-gradient(135deg,#123b70,#1676bd);color:#fff;text-align:center;padding:45px 18px}header h1{font-size:clamp(23px,3.5vw,34px);margin:0}header p{margin:8px 0 0}main{max-width:1120px;margin:auto;padding:30px 18px 55px}.back{display:inline-block;margin-bottom:20px;color:#155a96;font-weight:bold}.panel{background:white;border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 4px 15px #0001}h2{color:#155a96;border-left:5px solid #1685cc;padding-left:12px;margin-top:0}h3{color:#155a96}.tags{display:flex;flex-wrap:wrap;gap:9px}.tags span{background:#e0efff;color:#12558c;padding:5px 12px;border-radius:18px;font-size:14px;font-weight:bold}.shot{margin:26px 0}.shot img{width:100%;height:auto;display:block;border:1px solid #dce5f0;border-radius:8px}.caption{font-size:15px;color:#425a70;margin:9px 0}.flow{background:#eef5ff;border-radius:8px;padding:15px;font-weight:bold;overflow-wrap:anywhere}footer{background:#123b70;color:white;text-align:center;padding:22px}a:focus-visible{outline:3px solid orange;outline-offset:3px}@media(max-width:600px){.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>Power BI 洋服購入分析ダッシュボード</h1><p>共通の購入データを使った集計・可視化</p></header>
+<main>
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+<section class="panel"><h2>作品概要</h2><p>Microsoft Formsで入力した洋服購入データをPower AutomateでSharePoint Listsへ反映し、Power BIで購入金額・点数・購入傾向を可視化したダッシュボードです。Power Appsの洋服管理アプリと共通のデータを活用しています。</p><div class="tags"><span>Power BI</span><span>SharePoint Lists</span><span>Power Automate</span><span>Microsoft Forms</span></div></section>
+<section class="panel"><h2>データの流れ</h2><p class="flow">Microsoft Forms → Power Automate → SharePoint Lists → Power BI</p><p>同じForms入力は、別経路でSharePoint上のExcel Online購入台帳にも反映され、ピボット分析に活用しています。</p></section>
+<section class="panel"><h2>ダッシュボード画面</h2><div class="shot"><h3>① 購入状況の全体表示</h3><img src="images/powerbi-overview.png" alt="総購入金額、購入点数、購入推移、カテゴリ別・商品別の金額を表示するPower BIダッシュボード" loading="lazy"><p class="caption">表示例：総購入金額50,126円、購入点数5件。年月別推移とカテゴリ・商品別の購入金額を一画面で確認できます。</p></div><div class="shot"><h3>② Tシャツカテゴリを選択した状態</h3><img src="images/powerbi-filter.png" alt="Tシャツカテゴリの選択に応じて集計結果が変化したPower BIダッシュボード" loading="lazy"><p class="caption">カテゴリを選択すると、総購入金額が19,986円、購入点数が3件となり、推移や商品別グラフも選択内容に応じて変化します。</p></div></section>
+<section class="panel"><h2>実装した機能</h2><ul><li>総購入金額と購入点数の表示</li><li>年月別の購入推移</li><li>カテゴリ別・商品別購入金額の比較</li><li>年度・年月のスライサーによる絞り込み</li><li>グラフの選択に連動した他の集計結果の表示</li></ul><h2>工夫した点</h2><p>全体の購入状況を把握した後、カテゴリを選択して内訳を掘り下げられるよう、カード・推移グラフ・横棒グラフを組み合わせました。</p></section>
+<a class="back" href="index.html">← 制作実績一覧に戻る</a>
+</main><footer>Y-I-OfficeApps | Microsoft 365 Portfolio</footer>
+</body>
+</html>
