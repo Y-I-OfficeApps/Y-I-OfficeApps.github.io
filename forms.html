@@ -1,81 +1,132 @@
 <!DOCTYPE html>
-
-<html lang="ja"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1">
-
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forms・Lists・Excel連携 | Y-I-OfficeApps</title>
-
-<style> *{box-sizing:border-box}  body{ margin:0; font-family:'Yu Gothic',Meiryo,sans-serif; background:#f4f7fb; color:#243247; line-height:1.8 }  header{ background:linear-gradient(135deg,#123b70,#1676bd); color:#fff; text-align:center; padding:45px 18px }  header h1{ font-size:clamp(23px,3.5vw,34px); margin:0 }  header p{ margin:8px 0 0 }  main{ max-width:1120px; margin:auto; padding:30px 18px 55px }  .back{ display:inline-block; margin-bottom:20px; color:#155a96; font-weight:bold }  .panel{ background:white; border-radius:12px; padding:25px; margin-bottom:25px; box-shadow:0 4px 15px #0001 }  h2{ color:#155a96; border-left:5px solid #1685cc; padding-left:12px; margin-top:0 }  h3{ color:#155a96 }  .flow{ background:#eef5ff; border-radius:8px; padding:15px; font-weight:bold; overflow-wrap:anywhere }  footer{ background:#123b70; color:white; text-align:center; padding:22px }  a:focus-visible{ outline:3px solid orange; outline-offset:3px }  @media(max-width:600px){ .panel{padding:16px} }.shot img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid #dce5f0;
-    border-radius: 8px;
-    box-sizing: border-box;
-} </style>
-
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Yu Gothic',Meiryo,sans-serif;background:#f4f7fb;color:#243247;line-height:1.8}
+header{background:linear-gradient(135deg,#123b70,#1676bd);color:#fff;text-align:center;padding:45px 18px}
+header h1{font-size:clamp(23px,3.5vw,34px);margin:0}
+header p{margin:8px 0 0}
+main{max-width:1120px;margin:auto;padding:30px 18px 55px}
+.back{display:inline-block;margin-bottom:20px;color:#155a96;font-weight:bold}
+.panel{background:#fff;border-radius:12px;padding:25px;margin-bottom:25px;box-shadow:0 4px 15px #0001}
+h2{color:#155a96;border-left:5px solid #1685cc;padding-left:12px;margin:0 0 18px}
+h3{color:#155a96;margin:22px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tags span{background:#e0efff;color:#12558c;padding:5px 12px;border-radius:18px;font-size:14px;font-weight:bold}
+.flow{background:#eef5ff;border-radius:8px;padding:15px;font-weight:bold;overflow-wrap:anywhere}
+.shot{margin:24px 0 30px}
+.shot img{width:100%;height:auto;max-height:680px;object-fit:contain;display:block;border:1px solid #dce5f0;border-radius:8px;background:#fff}
+.shot img.compact{max-width:820px;margin:0 auto}
+.caption{font-size:15px;color:#425a70;margin:9px 0}
+ul{padding-left:1.5em}
+footer{background:#123b70;color:#fff;text-align:center;padding:22px}
+a:focus-visible{outline:3px solid orange;outline-offset:3px}
+@media(max-width:600px){.panel{padding:16px}header{padding:34px 16px}.shot img{max-height:none}}
+</style>
 </head>
-
 <body>
-
 <header>
-<h1>05 Forms・Lists・Excel連携</h1>
-<p>購入情報の自動登録・複数データベース連携</p>
+  <h1>05 Forms・Lists・Excel連携</h1>
+  <p>購入情報の自動登録・複数データ保存先への連携</p>
 </header>
 
 <main>
-
 <a class="back" href="index.html">← 制作実績一覧に戻る</a>
 
 <section class="panel">
-<h2>システム構成</h2>
-
-<p> Microsoft Formsから入力された洋服の購入情報を、 Power Automateを利用してExcel Onlineと SharePoint Listsへ自動転記する仕組みです。 </p>
-
-<div class="flow"> Microsoft Forms<br> ↓<br> Power Automate<br> ↓<br> ① Excel Online（購入台帳）<br> ② SharePoint Lists（アプリ・BI用データ） </div> </section>
-
-<section class="panel"> <h2>主な機能</h2>
-
-<ul>
-<li>Formsから購入日・商品名・金額などを登録</li>
-<li>Power Automateによるデータの自動転記</li>
-<li>Excel Onlineへの購入履歴の蓄積</li>
-<li>SharePoint Listsへの同時登録</li>
-<li>商品画像の添付にも対応</li>
-<li>画像がない場合も処理を継続</li>
-</ul>
+  <h2>作品概要</h2>
+  <p>
+    Microsoft Formsから入力した洋服の購入情報を、Power Automateで処理し、
+    Excel OnlineとSharePoint Listsへ自動登録する仕組みです。
+    一度の入力で複数の保存先へ情報を反映し、購入履歴の管理やアプリでの参照に活用しています。
+  </p>
+  <div class="tags">
+    <span>Microsoft Forms</span><span>Power Automate</span>
+    <span>Excel Online</span><span>SharePoint Lists</span><span>Power Apps</span>
+  </div>
 </section>
 
 <section class="panel">
+  <h2>データの流れ</h2>
+  <div class="flow">
+    Microsoft Forms（購入情報の入力）<br>
+    ↓<br>
+    Power Automate（回答取得・登録処理）<br>
+    ↓<br>
+    ① Excel Online（購入台帳）<br>
+    ② SharePoint Lists（アプリ・BI用データ）
+  </div>
+</section>
 
-<h2>他の制作物との連携</h2>
+<section class="panel">
+  <h2>主な機能</h2>
+  <ul>
+    <li>Formsから購入日・カテゴリ・商品名・金額などを登録</li>
+    <li>Power Automateによるデータの自動転記</li>
+    <li>Excel Onlineへの購入履歴の蓄積</li>
+    <li>SharePoint Listsへの同時登録</li>
+    <li>商品画像の添付にも対応</li>
+    <li>画像が添付されていない場合も処理を継続</li>
+  </ul>
 
-<p>
-Formsから登録された購入情報は、Excel OnlineとSharePoint Listsに連携しています。
-</p>
+  <div class="shot">
+    <h3>① Microsoft Formsの入力画面</h3>
+    <img src="images/forms-input.webp" alt="洋服購入情報を入力するMicrosoft Formsの画面" loading="lazy">
+    <p class="caption">購入日やカテゴリなどの情報をフォームから入力します。</p>
+  </div>
 
-<div class="shot">
+  <div class="shot">
+    <h3>② Power Automateによる自動処理</h3>
+    <img src="images/forms-flow.webp" alt="Formsの回答取得からExcel OnlineとSharePoint Listsへの登録、添付ファイル処理までを行うPower Automateのフロー" loading="lazy" class="compact">
+    <p class="caption">
+      Formsの回答を取得し、Excel OnlineとSharePoint Listsへ登録します。
+      添付ファイルがある場合は、ファイル内容を取得してListsの項目に追加します。
+    </p>
+  </div>
 
-<img
-src="images/forms-system.png"
-alt="Microsoft Forms、Power Automate、Excel Online、SharePoint Lists、Power Apps、Power BIのシステム構成図"
-loading="lazy"
->
+  <div class="shot">
+    <h3>③ SharePoint Listsでのデータ管理</h3>
+    <img src="images/forms-lists.png" alt="サンプルデータを使用したSharePoint Lists形式の購入管理台帳" loading="lazy">
+    <p class="caption">
+      登録された購入情報を一覧で管理します。掲載画像は説明用のサンプルデータです。
+    </p>
+  </div>
+</section>
 
-<p class="caption">
-Formsで受け付けた購入情報をPower Automateで処理し、
-Excel OnlineとSharePoint Listsへ自動登録。
-各データを集計・分析やアプリでの閲覧に活用しています。
-</p>
+<section class="panel">
+  <h2>他の制作物との連携</h2>
+  <p>
+    Excel Onlineのデータはピボットテーブルやグラフによる分析に利用しています。
+    SharePoint ListsのデータはPower Appsの洋服管理アプリやPower BIダッシュボードで活用しています。
+  </p>
+  <div class="shot">
+    <img src="images/forms-system.png" alt="Microsoft Forms、Power Automate、Excel Online、SharePoint Lists、Power Apps、Power BIの連携構成図" loading="lazy">
+    <p class="caption">
+      Formsで受け付けた購入情報をPower Automateで処理し、
+      Excel OnlineとSharePoint Listsへ自動登録。各データを集計・分析やアプリでの閲覧に活用しています。
+    </p>
+  </div>
+</section>
 
-</div>
-
+<section class="panel">
+  <h2>制作のポイント</h2>
+  <p>
+    一度のフォーム入力で複数のデータ保存先へ情報を反映できるようにし、
+    手入力による二重登録を減らしました。
+  </p>
+  <p>
+    また、商品画像の複数添付や、画像が添付されていない場合にも対応できるよう、
+    Power Automateの処理を工夫しています。
+  </p>
 </section>
 
 <a class="back" href="index.html">← 制作実績一覧に戻る</a>
-
 </main>
 
-<footer> Y-I-OfficeApps | Microsoft 365 Portfolio </footer>
-
-</body> </html>
+<footer>Y-I-OfficeApps | Microsoft 365 Portfolio</footer>
+</body>
+</html>
