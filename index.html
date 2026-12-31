@@ -3,15 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLWMW35N0V"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-HLWMW35N0V');
-</script>
-
 <title>Microsoft 365 業務改善ポートフォリオ</title>
 
 <style>
@@ -118,6 +109,87 @@ footer {
   }
 }
 </style>
+
+<style>
+/* アクセス解析の同意パネル */
+.analytics-consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  color: #243247;
+  border: 1px solid #cbd8e6;
+  border-radius: 12px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.18);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.6;
+}
+.analytics-consent[hidden] {
+  display: none;
+}
+.analytics-consent h2 {
+  margin: 0 0 8px;
+  color: #155a96;
+  font-size: 19px;
+  border: 0;
+  padding: 0;
+}
+.analytics-consent p {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.analytics-consent a {
+  color: #155a96;
+  text-decoration: underline;
+}
+.analytics-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.analytics-consent-actions button,
+.analytics-settings-link {
+  min-height: 42px;
+  border-radius: 7px;
+  padding: 9px 16px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.analytics-accept {
+  background: #1676bd;
+  border: 1px solid #1676bd;
+  color: #fff;
+}
+.analytics-reject,
+.analytics-settings-link {
+  background: #fff;
+  border: 1px solid #1676bd;
+  color: #155a96;
+}
+.analytics-settings-link {
+  min-height: auto;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+@media (max-width: 520px) {
+  .analytics-consent {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 16px;
+  }
+  .analytics-consent-actions button {
+    flex: 1 1 130px;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -299,8 +371,103 @@ footer {
     <a href="privacy.html" style="color:white; text-decoration:underline;">
       プライバシーポリシー
     </a>
+    <span style="color:white; padding:0 8px;">|</span>
+    <button type="button" id="analytics-settings" class="analytics-settings-link">
+      アクセス解析の設定
+    </button>
   </p>
 </footer>
+
+
+<div id="analytics-consent" class="analytics-consent" role="dialog"
+     aria-labelledby="analytics-consent-title" aria-describedby="analytics-consent-description"
+     aria-modal="false" hidden>
+  <h2 id="analytics-consent-title">アクセス解析について</h2>
+  <p id="analytics-consent-description">
+    当サイトでは、サイトの利用状況を把握し改善するため、Google Analytics 4を利用しています。
+    「同意する」を選んだ場合に限り、アクセス解析を開始します。
+    「拒否する」を選んでも、サイトは通常どおり閲覧できます。
+    詳細は<a href="privacy.html">プライバシーポリシー</a>をご確認ください。
+  </p>
+  <div class="analytics-consent-actions">
+    <button type="button" class="analytics-accept" id="analytics-accept">同意する</button>
+    <button type="button" class="analytics-reject" id="analytics-reject">拒否する</button>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  "use strict";
+
+  const MEASUREMENT_ID = "G-HLWMW35N0V";
+  const STORAGE_KEY = "yiofficeapps_analytics_consent";
+  const panel = document.getElementById("analytics-consent");
+  const acceptButton = document.getElementById("analytics-accept");
+  const rejectButton = document.getElementById("analytics-reject");
+  const settingsButton = document.getElementById("analytics-settings");
+
+  function startAnalytics() {
+    if (window.__yiofficeappsAnalyticsStarted) return;
+    window.__yiofficeappsAnalyticsStarted = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", MEASUREMENT_ID);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    document.head.appendChild(script);
+  }
+
+  function saveChoice(choice) {
+    try {
+      localStorage.setItem(STORAGE_KEY, choice);
+    } catch (error) {
+      // 保存できない場合は、このページ内でのみ選択を適用します。
+    }
+    panel.hidden = true;
+    if (choice === "accepted") {
+      startAnalytics();
+    }
+  }
+
+  function showPanel() {
+    panel.hidden = false;
+    acceptButton.focus();
+  }
+
+  let savedChoice = null;
+  try {
+    savedChoice = localStorage.getItem(STORAGE_KEY);
+  } catch (error) {
+    savedChoice = null;
+  }
+
+  if (savedChoice === "accepted") {
+    panel.hidden = true;
+    startAnalytics();
+  } else if (savedChoice === "rejected") {
+    panel.hidden = true;
+  } else {
+    showPanel();
+  }
+
+  acceptButton.addEventListener("click", function () {
+    saveChoice("accepted");
+  });
+
+  rejectButton.addEventListener("click", function () {
+    saveChoice("rejected");
+  });
+
+  if (settingsButton) {
+    settingsButton.addEventListener("click", showPanel);
+  }
+})();
+</script>
 
 </body>
 </html>
